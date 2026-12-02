@@ -1085,7 +1085,6 @@ blockquote,
   position: relative;
   z-index: 4;
   margin-top: -60px;
-
 }
 
 .cta-section h1 {
@@ -1157,33 +1156,43 @@ blockquote,
 /* --- Footer & Top Wave Cutout --- */
 .site-footer {
   background-color: var(--bg-primary);
-  padding: 10rem 1.5rem 2.5rem;
-  border-top: 1px solid rgba(227, 168, 87, 0.25);
+  padding: 6rem 1.5rem 2.5rem;
+  border-top: 1px solid rgba(227, 168, 87, 0.3);
   position: relative;
   z-index: 5;
+  color: var(--text-main);
 }
 
 .site-footer.box-top-wave {
   margin-top: -60px;
-  padding-top: 12rem;
+  padding-top: 13rem;
   border-top: none;
 }
 
+/* Subtle gold ornamental rule inside the footer */
 .footer-container {
   max-width: 1100px;
   margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  text-align: center;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid rgba(227, 168, 87, 0.25);
+}
+
+/* Brand Column */
+.footer-brand {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 2rem;
-  text-align: center;
+  gap: 0.75rem;
 }
 
 .footer-logo a {
   color: var(--text-main);
   font-family: var(--font-heading-primary);
-  font-size: 26px;
+  font-size: 32px;
   text-decoration: none;
   letter-spacing: 0.5px;
   transition: color 0.2s ease;
@@ -1196,29 +1205,57 @@ blockquote,
   color: var(--accent-gold);
 }
 
+.footer-tagline {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+  max-width: 300px;
+  margin: 0;
+}
+
+/* Navigation & Contact Columns */
+.footer-heading {
+  font-family: var(--font-heading-secondary);
+  font-size: 1.15rem;
+  color: var(--accent-gold);
+  margin: 0 0 0.75rem;
+  letter-spacing: 0.5px;
+}
+
+.footer-nav-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
 .footer-combined-right {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 0.75rem;
 }
 
 .footer-contact {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 14px;
+  gap: 12px;
   font-size: 16px;
 }
 
 .footer-link {
   color: var(--text-main);
   text-decoration: none;
-  padding: 6px 0;
+  padding: 6px 4px;
   min-height: 44px;
   display: inline-flex;
   align-items: center;
-  transition: color 0.2s ease;
+  transition: color 0.2s ease, transform 0.2s ease;
 }
 
 .footer-link:hover {
@@ -1227,14 +1264,104 @@ blockquote,
 
 .divider {
   color: var(--accent-gold);
-  opacity: 0.8;
+  opacity: 0.7;
+}
+
+/* Organic Blob Social Icons (Matches your site buttons) */
+.footer-socials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 0.5rem;
+}
+
+.footer-social-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgba(227, 168, 87, 0.4);
+  border-radius: 55% 45% 60% 40% / 45% 55% 45% 55%;
+  background-color: rgba(227, 168, 87, 0.08);
+  color: var(--accent-gold);
+  text-decoration: none;
+  font-size: 18px;
+  transition: border-radius 0.4s ease, transform 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+}
+
+.footer-social-btn:hover {
+  border-radius: 45% 55% 40% 60% / 55% 45% 55% 45%;
+  transform: rotate(-3deg);
+  background-color: var(--accent-red);
+  border-color: var(--accent-gold);
+  color: #ffffff;
+}
+
+/* Bottom Copyright Bar */
+.footer-bottom {
+  max-width: 1100px;
+  margin: 1.75rem auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  text-align: center;
 }
 
 .footer-copyright p {
   font-weight: 700;
   margin: 0;
-  font-size: 15px;
+  font-size: 14px;
   color: var(--text-muted);
+}
+
+/* Desktop Layout */
+@media screen and (min-width: 768px) {
+  .footer-container {
+    grid-template-columns: 1.4fr 1fr 1.2fr;
+    align-items: start;
+    text-align: left;
+  }
+
+  .footer-brand {
+    align-items: flex-start;
+  }
+
+  .footer-nav-list {
+    align-items: flex-start;
+  }
+
+  .footer-combined-right {
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .footer-contact {
+    justify-content: flex-end;
+  }
+
+  .footer-socials {
+    justify-content: flex-end;
+  }
+
+  .footer-bottom {
+    flex-direction: row;
+    text-align: left;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .footer-contact {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .footer-contact .divider {
+    display: none;
+  }
 }
 
 /* --- Submission Page Specific Rules --- */
@@ -1297,17 +1424,6 @@ body.submission-page .site-footer {
   .testimonial-section {
     padding-top: 6rem;
     padding-bottom: 6rem;
-  }
-
-  .footer-container {
-    flex-direction: row;
-    align-items: flex-start;
-    text-align: left;
-  }
-
-  .footer-combined-right {
-    align-items: flex-end;
-    text-align: right;
   }
 }
 
@@ -1409,15 +1525,6 @@ body.submission-page .site-footer {
     font-size: 15px;
     width: 100%; 
     text-align: center;
-  }
-
-  .footer-contact {
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .footer-contact .divider {
-    display: none;
   }
 
   .icon-bar {

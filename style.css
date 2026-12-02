@@ -323,12 +323,12 @@ blockquote,
 }
 
 .team-photo {
-  width: 150px;
-  height: 150px;
+  width: 230px;
+  height: 230px;
   object-fit: cover;
   border-radius: 8px;
-  margin-bottom: 1.25rem;
-  border: 1px solid var(--accent-gold);
+  margin-bottom: 1.5rem;
+  border: 2px solid var(--accent-gold);
 }
 
 .team-member h3,
@@ -350,17 +350,20 @@ blockquote,
   margin-bottom: 0.75rem;
 }
 
-/* --- Subscription Plans Section --- */
-.subscription-section {
+/* --- Dual-Wave Sections (Subscriptions & Meet Our Team) --- */
+.subscription-section,
+.team-wave-section {
   background-color: transparent;
   padding: 12rem 1rem;
   margin-top: -60px;
   position: relative;
   z-index: 4;
+  text-align: center;
 }
 
 /* Top half Cream (#f7f3ec) for the top wave, Bottom half Slate Blue (--accent-blue) for the bottom wave */
-.subscription-section::before {
+.subscription-section::before,
+.team-wave-section::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -375,7 +378,8 @@ blockquote,
 }
 
 /* Dark Brown/Oxblood (--bg-primary) section background with BOTH top and bottom waves */
-.subscription-section::after {
+.subscription-section::after,
+.team-wave-section::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -383,29 +387,31 @@ blockquote,
   z-index: -1;
 
   mask:
-    /* Top half: your phase-shifted top wave */
+    /* Top half: phase-shifted top wave */
     radial-gradient(213.01px at 50% 291.6px, #000 99%, #0000 101%) 50% 0 / 432px 51% no-repeat repeat-x,
     radial-gradient(213.01px at 50% -183.6px, #0000 99%, #000 101%) calc(50% - 216px) 108px / 432px 51% repeat-x,
-    /* Bottom half: your bottom wave */
+    /* Bottom half: bottom wave */
     radial-gradient(213.01px at 50% calc(100% - 291.6px), #000 99%, #0000 101%) calc(50% - 216px) 100% / 432px 51% repeat-x,
     radial-gradient(213.01px at 50% calc(100% + 183.6px), #0000 99%, #000 101%) 50% calc(100% - 108px) / 432px 51% repeat-x;
 
   -webkit-mask:
-    /* Top half: your phase-shifted top wave */
+    /* Top half: phase-shifted top wave */
     radial-gradient(213.01px at 50% 291.6px, #000 99%, #0000 101%) 50% 0 / 432px 51% repeat-x,
     radial-gradient(213.01px at 50% -183.6px, #0000 99%, #000 101%) calc(50% - 216px) 108px / 432px 51% repeat-x,
-    /* Bottom half: your bottom wave */
+    /* Bottom half: bottom wave */
     radial-gradient(213.01px at 50% calc(100% - 291.6px), #000 99%, #0000 101%) calc(50% - 216px) 100% / 432px 51% repeat-x,
     radial-gradient(213.01px at 50% calc(100% + 183.6px), #0000 99%, #000 101%) 50% calc(100% - 108px) / 432px 51% repeat-x;
 }
 
-.subscription-section h2 {
+.subscription-section h2,
+.team-wave-section h2 {
   font-size: 2.75rem;
   margin: 0 0 0.75rem;
   color: var(--text-main);
 }
 
-.subscription-section .section-subtitle {
+.subscription-section .section-subtitle,
+.team-wave-section .section-subtitle {
   max-width: 600px;
   margin: 0 auto 3rem;
   font-size: 1.125rem;
@@ -1491,10 +1497,6 @@ body.submission-page .site-footer {
     font-size: 15px;
     width: 100%; 
     text-align: center;
-  }
-
-  .icon-bar {
-    bottom: 80px;
   }
 
   #scrollToTopBtn {

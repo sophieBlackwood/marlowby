@@ -359,12 +359,18 @@ blockquote,
   z-index: 4;
 }
 
-/* Cream (#f7f3ec) wave color sitting behind the cutout */
+/* Top half Cream (#f7f3ec) for the top wave, Bottom half Slate Blue (--accent-blue) for the bottom wave */
 .subscription-section::before {
   content: "";
   position: absolute;
   inset: 0;
-  background-color: #f7f3ec;
+  background: linear-gradient(
+    to bottom,
+    #f7f3ec 0%,
+    #f7f3ec 50%,
+    var(--accent-blue) 50%,
+    var(--accent-blue) 100%
+  );
   z-index: -2;
 }
 

@@ -1319,13 +1319,13 @@ body.submission-page .site-footer {
   }
 }
 
-/* Responsive layouts */
+/* Desktop layout rules */
 @media screen and (min-width: 1024px) {
   .blog-carousel-btn.prev { left: -30px; }
   .blog-carousel-btn.next { right: -30px; }
 }
 
-@media screen and (min-width: 768px) {
+@media screen and (min-width: 769px) {
   .featured-product .top-section {
     flex-direction: row;
     justify-content: space-between;
@@ -1337,11 +1337,6 @@ body.submission-page .site-footer {
 
   .featured-product .top-section .content {
     width: 48%;
-  }
-
-  .testimonial-section {
-    padding-top: 6rem;
-    padding-bottom: 6rem;
   }
 
   .footer-container {
@@ -1378,13 +1373,44 @@ body.submission-page .site-footer {
   }
 }
 
+/* Tablet & Mobile (900px and below) */
 @media screen and (max-width: 900px) {
-  .product-content #productGrid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 24px;
+  /* Keep shop boxes, cards, and team members 2 across */
+  .product-content #productGrid,
+  .card-grid,
+  .team-grid,
+  .testimonial-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  /* Compact section spacing */
+  .subscription-section,
+  .team-wave-section,
+  .cta-section {
+    padding: 8.5rem 1rem;
+  }
+
+  .featured-product,
+  .featured-boxes-section,
+  .featured-boxes {
+    padding: 3.5rem 1rem 6rem;
+  }
+
+  .shop-section {
+    padding: 70px 0 60px;
+  }
+
+  .testimonial-section {
+    padding: 4rem 1rem 8rem;
+  }
+
+  .blog-section {
+    padding: 5rem 0.5rem 4rem;
   }
 }
 
+/* Mobile navigation & stacked sections (768px and below) */
 @media screen and (max-width: 768px) {
   .desktop-nav {
     display: none;
@@ -1396,12 +1422,28 @@ body.submission-page .site-footer {
     justify-content: center;
   }
 
+  .hero-section {
+    min-height: 75vh;
+  }
+
   .hero-text h1 {
-    font-size: 42px;
+    font-size: 40px;
   }
 
   .hero-paragraph {
-    font-size: 18px;
+    font-size: 17px;
+  }
+
+  .subscription-section h2,
+  .team-wave-section h2,
+  .featured-boxes-section h2,
+  .featured-boxes h2,
+  .cta-section h1 {
+    font-size: 2rem;
+  }
+
+  .featured-product .top-section .content h3 {
+    font-size: 1.75rem;
   }
 
   .blog-carousel {
@@ -1417,11 +1459,15 @@ body.submission-page .site-footer {
 
   .mission-section {
     flex-direction: column;
-    padding: 40px 20px;
+    padding: 36px 20px;
   }
 
   .mission-text {
-    padding-left: 0;
+    padding: 10px 0 0;
+  }
+
+  .marlowby-search-wrapper {
+    padding: 50px 20px 20px;
   }
 
   .footer-combined-right {
@@ -1430,52 +1476,104 @@ body.submission-page .site-footer {
   }
 }
 
+/* Compact phone proportions (580px and below) */
 @media screen and (max-width: 580px) {
-  .product-content #productGrid {
+  /* Keep 2-across layout with tighter card padding so nothing feels cramped */
+  .product-content #productGrid,
+  .card-grid,
+  .team-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  /* Stack testimonials 1-across so quotes stay easy to read */
+  .testimonial-grid {
     grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .product-item,
+  .card,
+  .team-member,
+  .plan-card {
+    padding: 1rem 0.85rem;
+  }
+
+  .image-holder {
+    height: 140px;
+    margin-bottom: 12px;
+  }
+
+  .team-photo {
+    width: 130px;
+    height: 130px;
+    margin-bottom: 1rem;
+  }
+
+  .product-info h3,
+  .card h3,
+  .team-member h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+  }
+
+  .product-price,
+  .plan-price {
+    font-size: 1.5rem;
+  }
+
+  .plan-features li {
+    font-size: 0.85rem;
+    padding: 7px 0;
   }
 
   .filter-shop {
     flex-direction: column;
     align-items: stretch;
-    gap: 18px;
+    gap: 12px;
+    padding: 14px 16px;
   }
 
-  .sort-by select {
-    width: 100%;
-  }
-
+  .sort-by select,
   .marlowby-search {
+    width: 100%;
     max-width: 100%;
+  }
+
+  .btn,
+  a.btn,
+  .btn-blob-organic {
+    padding: 11px 18px;
+    font-size: 14px;
+    min-height: 44px;
   }
 }
 
-@media screen and (max-width: 480px) {
-  body {
-    padding-top: 68px;
-  }
-
+/* Small phones (420px and below) */
+@media screen and (max-width: 420px) {
   .hero-text h1 {
-    font-size: 34px;
+    font-size: 32px;
   }
 
   .hero-paragraph {
-    font-size: 17px;
+    font-size: 16px;
+  }
+
+  .subscription-section,
+  .team-wave-section,
+  .cta-section {
+    padding: 7.5rem 0.75rem;
+  }
+
+  .site-footer {
+    padding: 8.5rem 1rem 1.75rem;
   }
 
   .cta-star {
     top: 8px;
     left: 8px;
-    font-size: 13px;
-    padding: 6px 10px;
-  }
-
-  .btn,
-  a.btn {
-    padding: 14px 28px;
-    font-size: 15px;
-    width: 100%; 
-    text-align: center;
+    font-size: 12px;
+    padding: 5px 8px;
   }
 
   .footer-contact {
@@ -1490,5 +1588,7 @@ body.submission-page .site-footer {
   #scrollToTopBtn {
     bottom: 15px;
     right: 15px;
+    width: 46px;
+    height: 46px;
   }
 }

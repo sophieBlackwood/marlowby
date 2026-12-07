@@ -1444,7 +1444,7 @@ body.submission-page .site-footer {
   }
 }
 
-/* Mobile navigation & stacked sections (768px and below) */
+/* Mobile navigation, scaled wave masks & stacked sections (768px and below) */
 @media screen and (max-width: 768px) {
   .navbar {
     padding: 0 14px;
@@ -1471,6 +1471,86 @@ body.submission-page .site-footer {
   .hero-text {
     padding: 20px 14px;
     margin: 12px;
+  }
+
+  /* Scaled-down wave masks (half desktop size: 216px width, 54px height) */
+  .box-top-wave,
+  .hero-section {
+    mask:
+      radial-gradient(106.5px at 50% calc(100% - 145.8px), #000 99%, #0000 101%) calc(50% - 108px) 0 / 216px 100%,
+      radial-gradient(106.5px at 50% calc(100% + 91.8px), #0000 99%, #000 101%) 50% calc(100% - 54px) / 216px 100% repeat-x;
+    -webkit-mask:
+      radial-gradient(106.5px at 50% calc(100% - 145.8px), #000 99%, #0000 101%) calc(50% - 108px) 0 / 216px 100%,
+      radial-gradient(106.5px at 50% calc(100% + 91.8px), #0000 99%, #000 101%) 50% calc(100% - 54px) / 216px 100% repeat-x;
+  }
+
+  .box-bottom-wave,
+  .site-footer {
+    mask:
+      radial-gradient(106.5px at 50% 145.8px, #000 99%, #0000 101%) calc(50% - 108px) 0 / 216px 100%,
+      radial-gradient(106.5px at 50% -91.8px, #0000 99%, #000 101%) 50% 54px / 216px 100% repeat-x;
+    -webkit-mask:
+      radial-gradient(106.5px at 50% 145.8px, #000 99%, #0000 101%) calc(50% - 108px) 0 / 216px 100%,
+      radial-gradient(106.5px at 50% -91.8px, #0000 99%, #000 101%) 50% 54px / 216px 100% repeat-x;
+  }
+
+  .subscription-section,
+  .team-wave-section {
+    margin-top: -32px;
+    padding: 5.5rem 1rem;
+  }
+
+  .subscription-section::after,
+  .team-wave-section::after {
+    mask:
+      radial-gradient(106.5px at 50% 145.8px, #000 99%, #0000 101%) 50% 0 / 216px 51% no-repeat repeat-x,
+      radial-gradient(106.5px at 50% -91.8px, #0000 99%, #000 101%) calc(50% - 108px) 54px / 216px 51% repeat-x,
+      radial-gradient(106.5px at 50% calc(100% - 145.8px), #000 99%, #0000 101%) calc(50% - 108px) 100% / 216px 51% repeat-x,
+      radial-gradient(106.5px at 50% calc(100% + 91.8px), #0000 99%, #000 101%) 50% calc(100% - 54px) / 216px 51% repeat-x;
+    -webkit-mask:
+      radial-gradient(106.5px at 50% 145.8px, #000 99%, #0000 101%) 50% 0 / 216px 51% repeat-x,
+      radial-gradient(106.5px at 50% -91.8px, #0000 99%, #000 101%) calc(50% - 108px) 54px / 216px 51% repeat-x,
+      radial-gradient(106.5px at 50% calc(100% - 145.8px), #000 99%, #0000 101%) calc(50% - 108px) 100% / 216px 51% repeat-x,
+      radial-gradient(106.5px at 50% calc(100% + 91.8px), #0000 99%, #000 101%) 50% calc(100% - 54px) / 216px 51% repeat-x;
+  }
+
+  .cta-section {
+    margin-top: -32px;
+    padding: 5.5rem 1rem;
+  }
+
+  .site-footer {
+    margin-top: -32px;
+    padding: 5.75rem 1.25rem 2rem;
+  }
+
+  .featured-product,
+  .featured-boxes-section,
+  .featured-boxes {
+    padding: 3.5rem 1rem 5rem;
+  }
+
+  .testimonial-section {
+    padding: 3.75rem 1rem 5.5rem;
+  }
+
+  .blog-section {
+    padding: 4.5rem 0.5rem 3.5rem;
+  }
+
+  /* 3-Item Sections on Tablet/Mobile: 2-top + 1-centered-bottom */
+  .subscription-grid,
+  .testimonial-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.15rem;
+  }
+
+  .subscription-grid > :nth-child(3),
+  .testimonial-grid > :nth-child(3) {
+    grid-column: 1 / -1;
+    max-width: 440px;
+    width: 100%;
+    margin: 0 auto;
   }
 
   .featured-product .top-section {
@@ -1506,7 +1586,7 @@ body.submission-page .site-footer {
 
   .mission-section {
     flex-direction: column-reverse;
-    padding: 40px 20px;
+    padding: 36px 20px;
     gap: 8px;
   }
 
@@ -1522,7 +1602,7 @@ body.submission-page .site-footer {
   }
 
   .marlowby-search-wrapper {
-    padding: 55px 16px 20px;
+    padding: 50px 16px 20px;
   }
 
   .footer-combined-right {
@@ -1546,14 +1626,34 @@ body.submission-page .site-footer {
     gap: 12px;
   }
 
-  /* Stack subscription plans and testimonials 1-across so detailed lists and quotes stay spacious */
+  /* Center an odd 3rd item neatly on the bottom row of 2-column grids */
+  .product-content #productGrid > :last-child:nth-child(odd),
+  .card-grid:not(.subscription-grid) > :last-child:nth-child(odd),
+  .team-grid > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    max-width: calc(50% - 6px);
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  /* Stack 3-item Subscription Plans & Reviews cleanly 1-across on narrow phones */
   .subscription-grid,
   .testimonial-grid {
     grid-template-columns: 1fr;
     gap: 1rem;
-    max-width: 420px;
+    max-width: 400px;
     margin-left: auto;
     margin-right: auto;
+  }
+
+  .subscription-grid > :nth-child(3),
+  .testimonial-grid > :nth-child(3) {
+    grid-column: auto;
+    max-width: 100%;
+  }
+
+  .plan-card.featured-plan {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
   }
 
   .product-item,
@@ -1563,11 +1663,11 @@ body.submission-page .site-footer {
   }
 
   .plan-card {
-    padding: 1.75rem 1.35rem;
+    padding: 1.65rem 1.35rem;
   }
 
   .testimonial-card {
-    padding: 1.5rem 1.25rem;
+    padding: 1.35rem 1.25rem;
   }
 
   .image-holder {
@@ -1659,7 +1759,7 @@ body.submission-page .site-footer {
   .subscription-section,
   .team-wave-section,
   .cta-section {
-    padding: 8rem 0.75rem;
+    padding: 5rem 0.75rem;
   }
 
   .subscription-section .section-subtitle,
@@ -1668,7 +1768,7 @@ body.submission-page .site-footer {
   }
 
   .site-footer {
-    padding: 9rem 1rem 1.75rem;
+    padding: 5.25rem 1rem 1.75rem;
   }
 
   .footer-logo a {

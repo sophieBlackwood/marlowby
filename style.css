@@ -1,13 +1,13 @@
 :root {
-  /* --- Core Color Palette --- */
-  --bg-primary: #1a0b0c;          /* Base Dark Background */
-  --text-main: #f7f3ec;           /* Primary Light Text */
-  --text-muted: #e2d9cd;          /* Enhanced contrast for WCAG AA readability */
-  --accent-red: #b51d28;          /* Primary Brand Accent */
-  --accent-gold: #E3A857;         /* Accent Gold */
-  --accent-blue: #486382;         /* Accent Slate Blue */
+  /* Color palette */
+  --bg-primary: #1a0b0c;
+  --text-main: #f7f3ec;
+  --text-muted: #e2d9cd;
+  --accent-red: #b51d28;
+  --accent-gold: #E3A857;
+  --accent-blue: #486382;
 
-  /* --- Typography --- */
+  /* Typography */
   --font-heading-primary: "Caacupe One", sans-serif;
   --font-heading-secondary: "Slabo 13px", serif;
   --font-body: "Lato", sans-serif;
@@ -45,7 +45,7 @@ h2, h3, h4, h5, h6 {
   text-align: center;
 }
 
-/* --- Accessibility Utility Classes --- */
+/* Screen-reader only */
 .sr-only,
 .visually-hidden {
   position: absolute !important;
@@ -59,7 +59,6 @@ h2, h3, h4, h5, h6 {
   border: 0 !important;
 }
 
-/* Base Container & Framework Compatibility */
 .container,
 .container-lg {
   max-width: 1100px;
@@ -68,7 +67,7 @@ h2, h3, h4, h5, h6 {
   width: 100%;
 }
 
-/* --- Global Focus Rings for Keyboard Navigation --- */
+/* Keyboard focus outline */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
@@ -78,7 +77,7 @@ textarea:focus-visible {
   outline-offset: 3px !important;
 }
 
-/* --- Header & Navigation --- */
+/* Navigation */
 .navbar {
   display: flex;
   align-items: center;
@@ -181,7 +180,7 @@ textarea:focus-visible {
   justify-content: center;
 }
 
-/* --- Organic Blob Buttons & Accessible Controls --- */
+/* Organic blob buttons */
 .btn,
 a.btn,
 button[type="submit"],
@@ -223,7 +222,7 @@ button[type="submit"]:active,
   background-color: #6b0c13;
 }
 
-/* --- Hero Section --- */
+/* Hero */
 .hero-section {
   position: relative;
   min-height: calc(100vh - 68px);
@@ -279,7 +278,7 @@ button[type="submit"]:active,
   color: var(--text-muted);
 }
 
-/* --- Grid Systems --- */
+/* Grids & cards */
 .card-grid,
 .testimonial-grid,
 .team-grid {
@@ -300,7 +299,6 @@ button[type="submit"]:active,
   justify-content: center;
 }
 
-/* --- Cards & Team Members --- */
 .team-member,
 .card,
 blockquote,
@@ -350,7 +348,7 @@ blockquote,
   margin-bottom: 0.75rem;
 }
 
-/* --- Dual-Wave Sections (Subscriptions & Meet Our Team) --- */
+/* Dual-wave sections (Subscriptions & Team) */
 .subscription-section,
 .team-wave-section {
   background-color: transparent;
@@ -361,7 +359,7 @@ blockquote,
   text-align: center;
 }
 
-/* Top half Cream (#f7f3ec) for the top wave, Bottom half Slate Blue (--accent-blue) for the bottom wave */
+/* Cream top backing, slate-blue bottom backing */
 .subscription-section::before,
 .team-wave-section::before {
   content: "";
@@ -377,7 +375,7 @@ blockquote,
   z-index: -2;
 }
 
-/* Dark Brown/Oxblood (--bg-primary) section background with BOTH top and bottom waves */
+/* Top and bottom wave cutouts */
 .subscription-section::after,
 .team-wave-section::after {
   content: "";
@@ -387,18 +385,14 @@ blockquote,
   z-index: -1;
 
   mask:
-    /* Top half: phase-shifted top wave */
     radial-gradient(213.01px at 50% 291.6px, #000 99%, #0000 101%) 50% 0 / 432px 51% no-repeat repeat-x,
     radial-gradient(213.01px at 50% -183.6px, #0000 99%, #000 101%) calc(50% - 216px) 108px / 432px 51% repeat-x,
-    /* Bottom half: bottom wave */
     radial-gradient(213.01px at 50% calc(100% - 291.6px), #000 99%, #0000 101%) calc(50% - 216px) 100% / 432px 51% repeat-x,
     radial-gradient(213.01px at 50% calc(100% + 183.6px), #0000 99%, #000 101%) 50% calc(100% - 108px) / 432px 51% repeat-x;
 
   -webkit-mask:
-    /* Top half: phase-shifted top wave */
     radial-gradient(213.01px at 50% 291.6px, #000 99%, #0000 101%) 50% 0 / 432px 51% repeat-x,
     radial-gradient(213.01px at 50% -183.6px, #0000 99%, #000 101%) calc(50% - 216px) 108px / 432px 51% repeat-x,
-    /* Bottom half: bottom wave */
     radial-gradient(213.01px at 50% calc(100% - 291.6px), #000 99%, #0000 101%) calc(50% - 216px) 100% / 432px 51% repeat-x,
     radial-gradient(213.01px at 50% calc(100% + 183.6px), #0000 99%, #000 101%) 50% calc(100% - 108px) / 432px 51% repeat-x;
 }
@@ -518,7 +512,7 @@ blockquote,
   width: 100%;
 }
 
-/* --- Featured Box / Product Section --- */
+/* Featured product */
 .featured-product,
 .featured-boxes-section,
 .featured-boxes {
@@ -592,7 +586,7 @@ blockquote,
   margin-bottom: 25px;
 }
 
-/* --- Search Bar --- */
+/* Search bar */
 .marlowby-search-wrapper {
   position: relative;
   width: 100%;
@@ -637,7 +631,7 @@ blockquote,
   border: none;
   outline: none;
   background: transparent;
-  font-size: 16px; /* Prevents auto-zoom on iOS Safari */
+  font-size: 16px;
   color: var(--text-main);
   padding: 8px 0;
 }
@@ -670,7 +664,7 @@ blockquote,
   border-color: var(--accent-gold);
 }
 
-/* --- Shop & Products Section --- */
+/* Shop & products */
 .shop-section {
   background-color: var(--accent-blue);
   padding: 100px 0 100px;
@@ -725,7 +719,6 @@ blockquote,
   transition: border-color 0.2s ease;
 }
 
-/* 3-Column Product Grid Layout */
 .product-content #productGrid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -812,7 +805,7 @@ blockquote,
   margin-top: auto;
 }
 
-/* --- Pagination --- */
+/* Pagination */
 .paging-navigation {
   margin-top: 40px;
 }
@@ -848,7 +841,7 @@ blockquote,
   border-color: var(--accent-gold);
 }
 
-/* --- Carousel & Blog Section --- */
+/* Carousel & blog */
 .blog-section {
   padding: 8rem 0.5rem 6rem;
   text-align: center;
@@ -972,7 +965,7 @@ blockquote,
   margin-bottom: 12px;
 }
 
-/* --- Mission Section --- */
+/* Mission */
 .mission-section {
   display: flex;
   align-items: center;
@@ -1007,7 +1000,7 @@ blockquote,
   color: var(--text-muted);
 }
 
-/* --- Wave Mask Shapes --- */
+/* Wave masks */
 .box-top-wave,
 .hero-section {
   mask:
@@ -1028,7 +1021,7 @@ blockquote,
   z-index: 4;
 }
 
-/* --- Testimonials --- */
+/* Testimonials */
 .testimonial-section {
   background-color: var(--text-main);
   padding: 6rem 1rem 12rem;
@@ -1082,7 +1075,7 @@ blockquote,
   margin-bottom: 0;
 }
 
-/* --- Call to Action (Blue Dual Wave) --- */
+/* Call to action */
 .cta-section {
   background-color: var(--accent-blue);
   color: #ffffff;
@@ -1125,7 +1118,7 @@ blockquote,
   border-color: var(--accent-gold);
 }
 
-/* --- Footer & Top Wave Cutout --- */
+/* Footer */
 .site-footer {
   background-color: var(--bg-primary);
   padding: 10.5rem 1.5rem 2rem;
@@ -1135,7 +1128,6 @@ blockquote,
   z-index: 5;
   color: var(--text-main);
 
-  /* Top-edge wave cutout */
   mask:
     radial-gradient(213.01px at 50% 291.6px, #000 99%, #0000 101%) calc(50% - 216px) 0/432px 100%,
     radial-gradient(213.01px at 50% -183.6px, #0000 99%, #000 101%) 50% 108px/432px 100% repeat-x;
@@ -1155,7 +1147,6 @@ blockquote,
   border-bottom: 1px solid rgba(227, 168, 87, 0.25);
 }
 
-/* Brand Column */
 .footer-brand {
   display: flex;
   flex-direction: column;
@@ -1187,7 +1178,6 @@ blockquote,
   margin: 0;
 }
 
-/* Navigation & Contact Columns */
 .footer-heading {
   font-family: var(--font-heading-secondary);
   font-size: 1.35rem;
@@ -1243,7 +1233,6 @@ blockquote,
   opacity: 0.7;
 }
 
-/* Organic Blob Social Icons */
 .footer-socials {
   display: flex;
   align-items: center;
@@ -1275,7 +1264,6 @@ blockquote,
   color: #ffffff;
 }
 
-/* Bottom Copyright Bar */
 .footer-bottom {
   max-width: 1100px;
   margin: 1.25rem auto 0;
@@ -1294,8 +1282,68 @@ blockquote,
   color: var(--text-muted);
 }
 
-/* Desktop Layout */
+/* Submission page sticky footer */
+body.submission-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+body.submission-page main {
+  flex: 1 0 auto;
+}
+
+body.submission-page .site-footer {
+  margin-top: auto;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html, body {
+    scroll-behavior: auto !important;
+  }
+  
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .video-background {
+    display: none !important;
+  }
+
+  .btn, a.btn, button, .btn-blob-organic {
+    transform: none !important;
+    border-radius: 8px !important;
+  }
+}
+
+/* Responsive layouts */
+@media screen and (min-width: 1024px) {
+  .blog-carousel-btn.prev { left: -30px; }
+  .blog-carousel-btn.next { right: -30px; }
+}
+
 @media screen and (min-width: 768px) {
+  .featured-product .top-section {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .featured-product .top-section .image {
+    width: 48%;
+  }
+
+  .featured-product .top-section .content {
+    width: 48%;
+  }
+
+  .testimonial-section {
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+  }
+
   .footer-container {
     grid-template-columns: 1.4fr 0.9fr 1.2fr;
     align-items: start;
@@ -1327,79 +1375,6 @@ blockquote,
   .footer-bottom {
     flex-direction: row;
     text-align: left;
-  }
-}
-
-@media screen and (max-width: 480px) {
-  .footer-contact {
-    flex-direction: column;
-    gap: 4px;
-  }
-
-  .footer-contact .divider {
-    display: none;
-  }
-}
-/* --- Submission Page Specific Rules --- */
-body.submission-page {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-}
-
-body.submission-page main {
-  flex: 1 0 auto;
-}
-
-body.submission-page .site-footer {
-  margin-top: auto;
-}
-
-/* --- Accessibility: OS Reduced Motion Support --- */
-@media (prefers-reduced-motion: reduce) {
-  html, body {
-    scroll-behavior: auto !important;
-  }
-  
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-
-  .video-background {
-    display: none !important;
-  }
-
-  .btn, a.btn, button, .btn-blob-organic {
-    transform: none !important;
-    border-radius: 8px !important;
-  }
-}
-
-/* --- Mobile Accessibility & Media Queries --- */
-@media screen and (min-width: 1024px) {
-  .blog-carousel-btn.prev { left: -30px; }
-  .blog-carousel-btn.next { right: -30px; }
-}
-
-@media screen and (min-width: 768px) {
-  .featured-product .top-section {
-    flex-direction: row;
-    justify-content: space-between;
-  }
-
-  .featured-product .top-section .image {
-    width: 48%;
-  }
-
-  .featured-product .top-section .content {
-    width: 48%;
-  }
-
-  .testimonial-section {
-    padding-top: 6rem;
-    padding-bottom: 6rem;
   }
 }
 
@@ -1501,6 +1476,15 @@ body.submission-page .site-footer {
     font-size: 15px;
     width: 100%; 
     text-align: center;
+  }
+
+  .footer-contact {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .footer-contact .divider {
+    display: none;
   }
 
   #scrollToTopBtn {

@@ -1,31 +1,57 @@
+// Mobile navigation drawer functions (used by inline onclick handlers)
+function openNav() {
+  const sidenav = document.getElementById("mySidenav");
+  const burger = document.querySelector(".hamburger-menu");
+  if (!sidenav) return;
+
+  sidenav.style.width = "260px";
+  sidenav.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+
+  if (burger) {
+    burger.setAttribute("aria-expanded", "true");
+  }
+}
+
+function closeNav() {
+  const sidenav = document.getElementById("mySidenav");
+  const burger = document.querySelector(".hamburger-menu");
+  if (!sidenav) return;
+
+  sidenav.style.width = "0";
+  sidenav.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+
+  if (burger) {
+    burger.setAttribute("aria-expanded", "false");
+  }
+}
+
 document.addEventListener("DOMContentLoaded", () => {
-  // --- 0. Responsive Accordion Header Navigation ---
-  const burger = document.querySelector(".burger-container");
-  const header = document.querySelector(".header");
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  if (burger && header) {
-    burger.onclick = function () {
-      const isOpen = header.classList.toggle("menu-opened");
-      burger.setAttribute("aria-expanded", String(isOpen));
-      document.body.style.overflow = isOpen ? "hidden" : "";
-    };
+  // --- 0. Mobile Side Navigation Drawer ---
+  const sidenav = document.getElementById("mySidenav");
+  const burger = document.querySelector(".hamburger-menu");
 
-    // Close mobile menu when a navigation link is clicked
-    header.querySelectorAll("ul.menu a").forEach((link) => {
-      link.addEventListener("click", () => {
-        header.classList.remove("menu-opened");
-        burger.setAttribute("aria-expanded", "false");
-        document.body.style.overflow = "";
-      });
+  if (sidenav) {
+    // Close drawer when any link inside is clicked
+    sidenav.querySelectorAll("a:not(.closebtn)").forEach((link) => {
+      link.addEventListener("click", closeNav);
     });
 
-    // Close mobile menu on Escape key
+    // Close drawer on Escape key
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && header.classList.contains("menu-opened")) {
-        header.classList.remove("menu-opened");
-        burger.setAttribute("aria-expanded", "false");
-        document.body.style.overflow = "";
-        burger.focus();
+      if (e.key === "Escape" && sidenav.getAttribute("aria-hidden") === "false") {
+        closeNav();
+        if (burger) burger.focus();
+      }
+    });
+
+    // Close drawer if screen resizes past mobile breakpoint
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 768 && sidenav.getAttribute("aria-hidden") === "false") {
+        closeNav();
       }
     });
   }
@@ -38,13 +64,8 @@ document.addEventListener("DOMContentLoaded", () => {
     img.dataset.protected = "true";
   };
 
-  const protectImages = () => {
-    document.querySelectorAll("img").forEach(protectImage);
-  };
+  document.querySelectorAll("img").forEach(protectImage);
 
-  protectImages();
-
-  // Re-run protection if images are dynamically added
   const observer = new MutationObserver((mutations) => {
     mutations.forEach((mutation) => {
       mutation.addedNodes.forEach((node) => {
@@ -67,39 +88,39 @@ document.addEventListener("DOMContentLoaded", () => {
   if (scrollToTopBtn) {
     const handleScroll = () => {
       const scrollPosition = window.scrollY || document.documentElement.scrollTop;
-      scrollToTopBtn.style.display = scrollPosition > 300 ? "flex" : "none";
+      scrollToTopBtn.style.display = scrollPosition > 300 ? "inline-flex" : "none";
     };
 
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
 
     scrollToTopBtn.addEventListener("click", () => {
       window.scrollTo({
         top: 0,
-        behavior: "smooth"
+        behavior: prefersReducedMotion ? "auto" : "smooth"
       });
     });
   }
 
-  // --- 3. Product Grid Sorting, Search & Pagination ---
+  // --- 3. Product Grid Sorting, Search & Responsive Pagination ---
   const grid = document.getElementById("productGrid");
   const sortSelect = document.getElementById("input-sort");
   const searchInput = document.getElementById("searchInput");
   const searchForm = document.getElementById("searchForm");
   const showingCount = document.getElementById("showingCount");
-  
-  // Target class or ID for pagination
   const paginationContainer = document.getElementById("paginationContainer") || document.querySelector(".pagination");
 
   if (grid) {
     const originalItems = Array.from(grid.querySelectorAll(".product-card-item"));
     let currentItems = [...originalItems];
-    const itemsPerPage = 8;
     let currentPage = 1;
 
-    // Filter by search query
+    // Match items per page to your responsive grid columns (3 cols on desktop -> 9 items, 2 cols on mobile/tablet -> 8 items)
+    const getItemsPerPage = () => (window.innerWidth > 900 ? 9 : 8);
+
     const filterItems = () => {
       const query = searchInput ? searchInput.value.toLowerCase().trim() : "";
-      
+
       if (!query) {
         currentItems = [...originalItems];
       } else {
@@ -117,7 +138,6 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     };
 
-    // Sort items
     const sortItems = (criterion, resetPage = true) => {
       switch (criterion) {
         case "name-asc":
@@ -141,6 +161,11 @@ document.addEventListener("DOMContentLoaded", () => {
           );
           break;
         default:
+          currentItems = [...originalItems];
+          if (searchInput && searchInput.value.trim()) {
+            filterItems();
+            return;
+          }
           break;
       }
 
@@ -148,7 +173,6 @@ document.addEventListener("DOMContentLoaded", () => {
       renderProducts();
     };
 
-    // Render pagination controls
     const renderPagination = (totalPages) => {
       if (!paginationContainer) return;
       paginationContainer.innerHTML = "";
@@ -160,6 +184,9 @@ document.addEventListener("DOMContentLoaded", () => {
         pageBtn.href = "#";
         pageBtn.className = `page-numbers text-decoration-none ${i === currentPage ? "current fw-bold" : "text-dark"}`;
         pageBtn.textContent = i;
+        if (i === currentPage) {
+          pageBtn.setAttribute("aria-current", "page");
+        }
 
         pageBtn.addEventListener("click", (e) => {
           e.preventDefault();
@@ -168,7 +195,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
           const section = document.querySelector(".product-collection");
           if (section) {
-            section.scrollIntoView({ behavior: "smooth" });
+            section.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
           }
         });
 
@@ -176,8 +203,8 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     };
 
-    // Render active products to DOM
     const renderProducts = () => {
+      const itemsPerPage = getItemsPerPage();
       const totalItems = currentItems.length;
       const totalPages = Math.ceil(totalItems / itemsPerPage) || 1;
 
@@ -193,13 +220,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (showingCount) {
         const startDisplay = totalItems === 0 ? 0 : startIdx + 1;
-        showingCount.textContent = `Showing ${startDisplay}–${endIdx} of ${totalItems} Boxes`;
+        showingCount.textContent = `Showing ${startDisplay}–${endIdx} of ${totalItems} Marlowby Boxes`;
       }
 
       renderPagination(totalPages);
     };
 
-    // Event Listeners for Filters
     if (sortSelect) {
       sortSelect.addEventListener("change", (e) => sortItems(e.target.value));
     }
@@ -215,7 +241,16 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     }
 
-    // Initial Render
+    // Re-evaluate items per page when crossing the 900px responsive breakpoint
+    let lastItemsPerPage = getItemsPerPage();
+    window.addEventListener("resize", () => {
+      const newItemsPerPage = getItemsPerPage();
+      if (newItemsPerPage !== lastItemsPerPage) {
+        lastItemsPerPage = newItemsPerPage;
+        renderProducts();
+      }
+    });
+
     renderProducts();
   }
 
@@ -226,8 +261,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const blogCards = Array.from(document.querySelectorAll(".blog-card"));
 
   if (blogTrack && blogCards.length > 0) {
-    const trackStyle = getComputedStyle(blogTrack);
-    const gap = parseFloat(trackStyle.gap) || 0;
     const total = blogCards.length;
 
     // Duplicate initial cards for continuous looping
@@ -236,14 +269,22 @@ document.addEventListener("DOMContentLoaded", () => {
     let index = 0;
     let isTransitioning = false;
 
-    const getCardWidth = () => blogCards[0].offsetWidth;
+    const getStepWidth = () => {
+      const gap = parseFloat(getComputedStyle(blogTrack).gap) || 0;
+      const cardWidth = blogCards[0].getBoundingClientRect().width;
+      return cardWidth + gap;
+    };
 
     const updateCarousel = (animate = true) => {
-      const cardWidth = getCardWidth();
-      const offset = index * (cardWidth + gap);
+      const offset = index * getStepWidth();
+      const shouldAnimate = animate && !prefersReducedMotion;
 
-      blogTrack.style.transition = animate ? "transform 0.4s ease-in-out" : "none";
+      blogTrack.style.transition = shouldAnimate ? "transform 0.4s ease-in-out" : "none";
       blogTrack.style.transform = `translateX(${-offset}px)`;
+
+      if (!shouldAnimate) {
+        isTransitioning = false;
+      }
     };
 
     blogTrack.addEventListener("transitionend", () => {
@@ -258,6 +299,9 @@ document.addEventListener("DOMContentLoaded", () => {
       if (isTransitioning) return;
       isTransitioning = true;
       index++;
+      if (prefersReducedMotion && index >= total) {
+        index = 0;
+      }
       updateCarousel(true);
     };
 

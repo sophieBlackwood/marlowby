@@ -20,37 +20,40 @@
       <img id="logoImage" src="assets/images/logo/marlowby_white_text.png" alt="Marlowby logo">
     </a>
 
-    <nav class="desktop-nav">
-      <a href="index.html">Home</a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="index.html" class="active" aria-current="page">Home</a>
       <a href="shop.html">Shop</a>
+      <a href="about.html">About</a>
       <a href="https://marlowbyshop.square.site" target="_blank" rel="noopener noreferrer" class="btn">
         Subscribe
       </a>
     </nav>
 
     <!-- Mobile Hamburger Toggle -->
-    <button class="hamburger-menu" onclick="openNav()" aria-label="Open mobile menu">
-      <i class="fas fa-bars"></i>
+    <button class="hamburger-menu" onclick="openNav()" aria-label="Open mobile menu" aria-expanded="false" aria-controls="mySidenav">
+      <i class="fas fa-bars" aria-hidden="true"></i>
     </button>
   </header>
 
   <!-- Mobile Side Navigation Drawer -->
-  <div id="mySidenav" class="sidenav">
+  <div id="mySidenav" class="sidenav" role="dialog" aria-label="Mobile navigation" aria-hidden="true">
     <a href="javascript:void(0)" class="closebtn" onclick="closeNav()" aria-label="Close menu">&times;</a>
-    <a href="index.html">Home</a>
+    <a href="index.html" aria-current="page">Home</a>
     <a href="shop.html">Shop</a>
-    <a href="https://game-day-grill-bpa-project.square.site/#items" target="_blank" rel="noopener noreferrer" class="btn">
+    <a href="about.html">About</a>
+    <a href="https://marlowbyshop.square.site" target="_blank" rel="noopener noreferrer" class="btn">
       Subscribe
     </a>
   </div>
 
   <!-- Hero Section -->
   <section class="hero-section">
-    <div class="video-background">
+    <div class="video-background" aria-hidden="true">
       <iframe 
         src="https://www.youtube-nocookie.com/embed/jR5_xr3WJxA?autoplay=1&mute=1&controls=0&loop=1&playlist=jR5_xr3WJxA&playsinline=1" 
         title="Background video" 
         allow="autoplay; encrypted-media" 
+        tabindex="-1"
         allowfullscreen>
       </iframe>
     </div>
@@ -89,7 +92,7 @@
       <h3>What's Inside</h3>
       <div class="blog-carousel">
         <button class="blog-carousel-btn prev" aria-label="Previous box">
-          <i class="fa-solid fa-arrow-left"></i>
+          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
         </button>
         
         <div class="blog-carousel-track-container">
@@ -177,7 +180,7 @@
         </div>
 
         <button class="blog-carousel-btn next" aria-label="Next box">
-          <i class="fa-solid fa-arrow-right"></i>
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
         </button>
       </div>
     </div>
@@ -195,7 +198,7 @@ We believe that every product carries a story and every purchase should make an 
       </a>
     </div>
     <div class="mission-image">
-      <img src="https://www.universalyums.com/wp-content/uploads/2026/03/Box-Of-The-Month-1-768x742.png" alt="Coeur d'Alene Box">
+      <img src="assets/images/boxes/burley/featured_box.jpg" alt="Burley, Idaho Box">
     </div>
   </section>
 
@@ -207,20 +210,20 @@ We believe that every product carries a story and every purchase should make an 
       <div class="testimonial-grid">
         <div class="testimonial-card">
           <div class="star-rating">★★★★★</div>
-          <p class="author-name">John Doe</p>
-          <p class="testimonial-text">I like it yay</p>
+          <p class="author-name">Maya R. · Boise, ID</p>
+          <p class="testimonial-text">Loved discovering small-batch coffee and snacks from places I have never visited yet.</p>
         </div>
 
         <div class="testimonial-card">
           <div class="star-rating">★★★★★</div>
-          <p class="author-name">Jane Smith</p>
-          <p class="testimonial-text">Good stuff</p>
+          <p class="author-name">Marcus T. · Denver, CO</p>
+          <p class="testimonial-text">Every item felt thoughtfully chosen, and the city guide made it feel like a real local visit.</p>
         </div>
 
         <div class="testimonial-card">
           <div class="star-rating">★★★★★</div>
-          <p class="author-name">Emily Johnson</p>
-          <p class="testimonial-text">Yay I get boxes</p>
+          <p class="author-name">Hannah K. · Austin, TX</p>
+          <p class="testimonial-text">Great quality goods from real family-owned shops—already excited for next month's city.</p>
         </div>
       </div>
     </div>
@@ -245,7 +248,7 @@ We believe that every product carries a story and every purchase should make an 
             <li>4–6 full-size local artisan goods</li>
             <li>City guide &amp; small business stories</li>
           </ul>
-          <a href="https://marlowby.square.site" target="_blank" rel="noopener noreferrer" class="btn">Select Monthly</a>
+          <a href="https://marlowbyshop.square.site" target="_blank" rel="noopener noreferrer" class="btn">Select Monthly</a>
         </div>
 
         <!-- Tier 2: 3-Month (Highlighted) -->
@@ -259,7 +262,7 @@ We believe that every product carries a story and every purchase should make an 
             <li>4–6 full-size local artisan goods</li>
             <li>Free standard shipping included</li>
           </ul>
-          <a href="https://marlowby.square.site" target="_blank" rel="noopener noreferrer" class="btn">Select 3-Month</a>
+          <a href="https://marlowbyshop.square.site" target="_blank" rel="noopener noreferrer" class="btn">Select 3-Month</a>
         </div>
 
         <!-- Tier 3: 6-Month -->
@@ -273,7 +276,7 @@ We believe that every product carries a story and every purchase should make an 
             <li>4–6 full-size local artisan goods</li>
             <li>Free shipping + bonus local treat</li>
           </ul>
-          <a href="https://marlowby.square.site" target="_blank" rel="noopener noreferrer" class="btn">Select 6-Month</a>
+          <a href="https://marlowbyshop.square.site" target="_blank" rel="noopener noreferrer" class="btn">Select 6-Month</a>
         </div>
 
       </div>
@@ -348,7 +351,7 @@ We believe that every product carries a story and every purchase should make an 
 
   <!-- Scroll to Top Button -->
   <button id="scrollToTopBtn" title="Go to top" aria-label="Scroll to top">
-    <i class="fas fa-arrow-up"></i>
+    <i class="fas fa-arrow-up" aria-hidden="true"></i>
   </button>
 
   <script src="script.js"></script>

@@ -541,7 +541,7 @@ blockquote,
 
 .featured-boxes-section h2,
 .featured-boxes h2 {
-  font-size: clamp(1.9rem, 4.5vw, 2.5rem);
+  font-size: 2.5rem;
   margin-bottom: 2.5rem;
   color: var(--text-main);
 }
@@ -563,10 +563,11 @@ blockquote,
 .featured-product .top-section .image img {
   width: 100%;
   height: auto;
-  border-radius: 10px;
+  border-radius: 8px;
   display: block;
   border: 1px solid rgba(227, 168, 87, 0.3);
 }
+
 
 /* Featured Box Stamp Badge */
 .cta-star {

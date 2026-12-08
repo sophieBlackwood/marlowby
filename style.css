@@ -540,7 +540,9 @@ blockquote,
 }
 
 .featured-boxes-section,
-.featured-boxes {
+.featured-boxes,
+.how-it-works-section,
+.how-it-works {
   background-color: var(--bg-primary);
   padding: 6rem 1rem 10rem;
   position: relative;
@@ -549,8 +551,10 @@ blockquote,
 }
 
 .featured-boxes-section h2,
-.featured-boxes h2 {
-  font-size: clamp(1.9rem, 4.5vw, 2.5rem);
+.featured-boxes h2,
+.how-it-works-section h2,
+.how-it-works h2 {
+  font-size: clamp(2.4rem, 5.5vw, 3.35rem);
   margin-bottom: 2.5rem;
   color: var(--text-main);
 }
@@ -706,7 +710,7 @@ blockquote,
 /* Shop & products */
 .shop-section {
   background-color: var(--accent-blue);
-  padding: 100px 0 120px;
+  padding: 100px 0 165px;
   margin-top: -60px;
   position: relative;
   z-index: 4;
@@ -1120,7 +1124,7 @@ blockquote,
 .cta-section {
   background-color: var(--accent-blue);
   color: #ffffff;
-  padding: 12rem 1rem 13.5rem;
+  padding: 12rem 1rem 16rem;
   text-align: center;
   position: relative;
   z-index: 4;
@@ -1159,11 +1163,11 @@ blockquote,
   border-color: var(--accent-gold);
 }
 
-/* Footer with top wave cutout over blue section */
+/* Footer with top wave cutout pulled higher over blue section */
 .site-footer {
   background-color: var(--bg-primary);
-  padding: 10.5rem 1.5rem 2rem;
-  margin-top: -110px;
+  padding: 11.5rem 1.5rem 2rem;
+  margin-top: -160px;
   border-top: none;
   position: relative;
   z-index: 5;
@@ -1336,7 +1340,7 @@ body.submission-page main {
 }
 
 body.submission-page .site-footer {
-  margin-top: -110px;
+  margin-top: -160px;
 }
 
 /* Reduced motion */
@@ -1436,16 +1440,18 @@ body.submission-page .site-footer {
   }
 
   .cta-section {
-    padding: 9rem 1rem 11rem;
+    padding: 9rem 1rem 12.5rem;
   }
 
   .featured-boxes-section,
-  .featured-boxes {
+  .featured-boxes,
+  .how-it-works-section,
+  .how-it-works {
     padding: 4rem 1rem 7rem;
   }
 
   .shop-section {
-    padding: 80px 0 95px;
+    padding: 80px 0 120px;
   }
 
   .testimonial-section {
@@ -1538,13 +1544,13 @@ body.submission-page .site-footer {
 
   .cta-section {
     margin-top: -32px;
-    padding: 5.5rem 1rem 6.5rem;
+    padding: 5.5rem 1rem 8.5rem;
   }
 
   .site-footer,
   body.submission-page .site-footer {
-    margin-top: -56px;
-    padding: 5.75rem 1.25rem 2rem;
+    margin-top: -90px;
+    padding: 6.5rem 1.25rem 2rem;
   }
 
   .featured-product {
@@ -1553,7 +1559,9 @@ body.submission-page .site-footer {
   }
 
   .featured-boxes-section,
-  .featured-boxes {
+  .featured-boxes,
+  .how-it-works-section,
+  .how-it-works {
     padding: 3.5rem 1rem 5rem;
   }
 
@@ -1777,7 +1785,7 @@ body.submission-page .site-footer {
   }
 
   .cta-section {
-    padding: 5rem 0.75rem 6rem;
+    padding: 5rem 0.75rem 7.5rem;
   }
 
   .subscription-section .section-subtitle,
@@ -1787,7 +1795,7 @@ body.submission-page .site-footer {
 
   .site-footer,
   body.submission-page .site-footer {
-    padding: 5.25rem 1rem 1.75rem;
+    padding: 6rem 1rem 1.75rem;
   }
 
   .footer-logo a {

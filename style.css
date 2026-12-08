@@ -706,7 +706,7 @@ blockquote,
 /* Shop & products */
 .shop-section {
   background-color: var(--accent-blue);
-  padding: 100px 0 100px;
+  padding: 100px 0 120px;
   margin-top: -60px;
   position: relative;
   z-index: 4;
@@ -1038,6 +1038,7 @@ blockquote,
   line-height: 1.6;
   color: var(--text-muted);
 }
+
 /* Wave masks */
 .box-top-wave,
 .hero-section {
@@ -1119,7 +1120,7 @@ blockquote,
 .cta-section {
   background-color: var(--accent-blue);
   color: #ffffff;
-  padding: 12rem 1rem;
+  padding: 12rem 1rem 13.5rem;
   text-align: center;
   position: relative;
   z-index: 4;
@@ -1158,11 +1159,11 @@ blockquote,
   border-color: var(--accent-gold);
 }
 
-/* Footer */
+/* Footer with top wave cutout over blue section */
 .site-footer {
   background-color: var(--bg-primary);
   padding: 10.5rem 1.5rem 2rem;
-  margin-top: -60px;
+  margin-top: -110px;
   border-top: none;
   position: relative;
   z-index: 5;
@@ -1331,10 +1332,11 @@ body.submission-page {
 
 body.submission-page main {
   flex: 1 0 auto;
+  background-color: var(--accent-blue);
 }
 
 body.submission-page .site-footer {
-  margin-top: auto;
+  margin-top: -110px;
 }
 
 /* Reduced motion */
@@ -1429,9 +1431,12 @@ body.submission-page .site-footer {
 
   /* Compact section spacing */
   .subscription-section,
-  .team-wave-section,
-  .cta-section {
+  .team-wave-section {
     padding: 9rem 1rem;
+  }
+
+  .cta-section {
+    padding: 9rem 1rem 11rem;
   }
 
   .featured-boxes-section,
@@ -1440,7 +1445,7 @@ body.submission-page .site-footer {
   }
 
   .shop-section {
-    padding: 80px 0 65px;
+    padding: 80px 0 95px;
   }
 
   .testimonial-section {
@@ -1481,7 +1486,7 @@ body.submission-page .site-footer {
     margin: 12px;
   }
 
-    .mission-section {
+  .mission-section {
     flex-direction: column;
     padding: 40px 20px;
   }
@@ -1533,11 +1538,12 @@ body.submission-page .site-footer {
 
   .cta-section {
     margin-top: -32px;
-    padding: 5.5rem 1rem;
+    padding: 5.5rem 1rem 6.5rem;
   }
 
-  .site-footer {
-    margin-top: -32px;
+  .site-footer,
+  body.submission-page .site-footer {
+    margin-top: -56px;
     padding: 5.75rem 1.25rem 2rem;
   }
 
@@ -1609,23 +1615,6 @@ body.submission-page .site-footer {
 
   .blog-carousel-btn.prev { left: 2px; }
   .blog-carousel-btn.next { right: 2px; }
-
-  .mission-section {
-    flex-direction: column-reverse;
-    padding: 36px 20px;
-    gap: 8px;
-  }
-
-  .mission-image {
-    padding: 0;
-    width: 100%;
-  }
-
-  .mission-text {
-    padding: 12px 0 0;
-    text-align: center;
-    font-size: 16px;
-  }
 
   .marlowby-search-wrapper {
     padding: 50px 16px 20px;
@@ -1783,9 +1772,12 @@ body.submission-page .site-footer {
 /* Small phones (420px and below) */
 @media screen and (max-width: 420px) {
   .subscription-section,
-  .team-wave-section,
-  .cta-section {
+  .team-wave-section {
     padding: 5rem 0.75rem;
+  }
+
+  .cta-section {
+    padding: 5rem 0.75rem 6rem;
   }
 
   .subscription-section .section-subtitle,
@@ -1793,7 +1785,8 @@ body.submission-page .site-footer {
     margin-bottom: 2rem;
   }
 
-  .site-footer {
+  .site-footer,
+  body.submission-page .site-footer {
     padding: 5.25rem 1rem 1.75rem;
   }
 

@@ -242,6 +242,7 @@ button[type="submit"]:active,
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  z-index: 4;
 }
 
 .video-background {
@@ -525,23 +526,26 @@ blockquote,
 }
 
 /* Featured product */
-.featured-product,
+.featured-product {
+  background-color: var(--bg-primary);
+  padding: 5rem 1rem 6rem;
+  margin-top: -40px;
+  position: relative;
+  z-index: 3;
+}
+
 .featured-boxes-section,
 .featured-boxes {
   background-color: var(--bg-primary);
   padding: 6rem 1rem 10rem;
   position: relative;
   z-index: 5;
-}
-
-.featured-boxes-section,
-.featured-boxes {
   text-align: center;
 }
 
 .featured-boxes-section h2,
 .featured-boxes h2 {
-  font-size: 2.5rem;
+  font-size: clamp(1.9rem, 4.5vw, 2.5rem);
   margin-bottom: 2.5rem;
   color: var(--text-main);
 }
@@ -549,7 +553,7 @@ blockquote,
 .featured-product .top-section {
   display: flex;
   flex-direction: column;
-  gap: 30px;
+  gap: 28px;
   align-items: center;
   max-width: 1100px;
   margin: 0 auto;
@@ -558,16 +562,19 @@ blockquote,
 .featured-product .top-section .image {
   position: relative;
   width: 100%;
+  max-width: 480px;
+  flex-shrink: 0;
 }
 
 .featured-product .top-section .image img {
   width: 100%;
-  height: auto;
-  border-radius: 8px;
+  aspect-ratio: 4 / 3;
+  max-height: 380px;
+  object-fit: cover;
+  border-radius: 10px;
   display: block;
   border: 1px solid rgba(227, 168, 87, 0.3);
 }
-
 
 /* Featured Box Stamp Badge */
 .cta-star {
@@ -597,6 +604,7 @@ blockquote,
 }
 
 .featured-product .top-section .content {
+  width: 100%;
   text-align: left;
 }
 
@@ -1364,10 +1372,13 @@ body.submission-page .site-footer {
   .featured-product .top-section {
     flex-direction: row;
     justify-content: space-between;
+    align-items: center;
+    gap: 40px;
   }
 
   .featured-product .top-section .image {
     width: 48%;
+    max-width: 500px;
   }
 
   .featured-product .top-section .content {
@@ -1426,7 +1437,6 @@ body.submission-page .site-footer {
     padding: 9rem 1rem;
   }
 
-  .featured-product,
   .featured-boxes-section,
   .featured-boxes {
     padding: 4rem 1rem 7rem;
@@ -1525,7 +1535,11 @@ body.submission-page .site-footer {
     padding: 5.75rem 1.25rem 2rem;
   }
 
-  .featured-product,
+  .featured-product {
+    margin-top: -24px;
+    padding: 3.5rem 1rem 4.5rem;
+  }
+
   .featured-boxes-section,
   .featured-boxes {
     padding: 3.5rem 1rem 5rem;
@@ -1565,6 +1579,11 @@ body.submission-page .site-footer {
   .featured-product .top-section .content p {
     font-size: 1rem;
     margin-bottom: 20px;
+  }
+
+  .cta-star {
+    top: -12px;
+    left: 4px;
   }
 
   .blog-carousel {
@@ -1749,7 +1768,7 @@ body.submission-page .site-footer {
 
   .cta-star {
     top: -10px;
-    left: -6px;
+    left: 4px;
     font-size: 0.92rem;
     padding: 11px 16px;
   }

@@ -1004,12 +1004,10 @@ blockquote,
   margin-bottom: 12px;
 }
 
-/* Mission */
+/* --- Mission Section --- */
 .mission-section {
   display: flex;
   align-items: center;
-  max-width: 1140px;
-  margin: 0 auto;
   background-color: var(--bg-primary);
   padding: 60px 20px;
 }
@@ -1020,10 +1018,9 @@ blockquote,
 }
 
 .mission-image img {
-  width: 40%;
+  width: 100%;
   height: auto;
-  border-radius: 10px;
-  border: 1px solid rgba(227, 168, 87, 0.25);
+  border-radius: 6px;
 }
 
 .mission-text {
@@ -1034,17 +1031,13 @@ blockquote,
 }
 
 .mission-text h1 {
-  font-size: clamp(2rem, 4.5vw, 3rem);
   margin-top: 0;
-  margin-bottom: 16px;
 }
 
 .mission-text p {
-  line-height: 1.65;
+  line-height: 1.6;
   color: var(--text-muted);
-  margin-bottom: 24px;
 }
-
 /* Wave masks */
 .box-top-wave,
 .hero-section {
@@ -1486,6 +1479,15 @@ body.submission-page .site-footer {
   .hero-text {
     padding: 20px 14px;
     margin: 12px;
+  }
+
+    .mission-section {
+    flex-direction: column;
+    padding: 40px 20px;
+  }
+
+  .mission-text {
+    padding-left: 0;
   }
 
   /* Scaled-down wave masks (half desktop size: 216px width, 54px height) */

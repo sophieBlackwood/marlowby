@@ -893,7 +893,7 @@ blockquote,
 }
 
 .blog-section h3 {
-  font-size: clamp(1.6rem, 3.5vw, 1.85rem);
+ font-size: clamp(2.1rem, 4.5vw, 2.75rem);
   margin-bottom: 15px;
 }
 

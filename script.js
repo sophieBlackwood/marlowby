@@ -1,4 +1,4 @@
-// Mobile navigation drawer functions (used by inline onclick handlers)
+// Mobile Nav
 function openNav() {
   const sidenav = document.getElementById("mySidenav");
   const burger = document.querySelector(".hamburger-menu");
@@ -30,17 +30,14 @@ function closeNav() {
 document.addEventListener("DOMContentLoaded", () => {
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // --- 0. Mobile Side Navigation Drawer ---
   const sidenav = document.getElementById("mySidenav");
   const burger = document.querySelector(".hamburger-menu");
 
   if (sidenav) {
-    // Close drawer when any link inside is clicked
     sidenav.querySelectorAll("a:not(.closebtn)").forEach((link) => {
       link.addEventListener("click", closeNav);
     });
 
-    // Close drawer on Escape key
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && sidenav.getAttribute("aria-hidden") === "false") {
         closeNav();
@@ -48,7 +45,6 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
-    // Close drawer if screen resizes past mobile breakpoint
     window.addEventListener("resize", () => {
       if (window.innerWidth > 768 && sidenav.getAttribute("aria-hidden") === "false") {
         closeNav();
@@ -56,7 +52,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // --- 1. Image Protection ---
+  // No stealing images :)
   const protectImage = (img) => {
     if (img.dataset.protected) return;
     img.addEventListener("contextmenu", (e) => e.preventDefault());
@@ -87,22 +83,32 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (scrollToTopBtn) {
     const handleScroll = () => {
-      const scrollPosition = window.scrollY || document.documentElement.scrollTop;
-      scrollToTopBtn.style.display = scrollPosition > 300 ? "inline-flex" : "none";
+      const scrollPosition =
+        window.scrollY ||
+        document.documentElement.scrollTop ||
+        document.body.scrollTop ||
+        0;
+
+      scrollToTopBtn.style.display = scrollPosition > 150 ? "inline-flex" : "none";
     };
 
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
+    document.body.addEventListener("scroll", handleScroll, { passive: true });
 
     scrollToTopBtn.addEventListener("click", () => {
       window.scrollTo({
         top: 0,
         behavior: prefersReducedMotion ? "auto" : "smooth"
       });
+      document.body.scrollTo({
+        top: 0,
+        behavior: prefersReducedMotion ? "auto" : "smooth"
+      });
     });
   }
 
-  // --- 3. Product Grid Sorting, Search & Responsive Pagination ---
+  // Sort and search
   const grid = document.getElementById("productGrid");
   const sortSelect = document.getElementById("input-sort");
   const searchInput = document.getElementById("searchInput");
@@ -115,7 +121,6 @@ document.addEventListener("DOMContentLoaded", () => {
     let currentItems = [...originalItems];
     let currentPage = 1;
 
-    // Match items per page to your responsive grid columns (3 cols on desktop -> 9 items, 2 cols on mobile/tablet -> 8 items)
     const getItemsPerPage = () => (window.innerWidth > 900 ? 9 : 8);
 
     const filterItems = () => {
@@ -241,7 +246,6 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     }
 
-    // Re-evaluate items per page when crossing the 900px responsive breakpoint
     let lastItemsPerPage = getItemsPerPage();
     window.addEventListener("resize", () => {
       const newItemsPerPage = getItemsPerPage();
@@ -254,7 +258,7 @@ document.addEventListener("DOMContentLoaded", () => {
     renderProducts();
   }
 
-  // --- 4. Blog Carousel ---
+  // Blog Carousel
   const blogTrack = document.querySelector(".blog-card-grid");
   const blogPrev = document.querySelector(".blog-carousel-btn.prev");
   const blogNext = document.querySelector(".blog-carousel-btn.next");
@@ -263,7 +267,6 @@ document.addEventListener("DOMContentLoaded", () => {
   if (blogTrack && blogCards.length > 0) {
     const total = blogCards.length;
 
-    // Duplicate initial cards for continuous looping
     blogCards.forEach((card) => blogTrack.appendChild(card.cloneNode(true)));
 
     let index = 0;

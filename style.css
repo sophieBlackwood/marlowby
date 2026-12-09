@@ -841,11 +841,12 @@ blockquote,
 }
 
 .product-price {
-  font-size: 22px;
+  font-size: 1.75rem; 
   font-family: var(--font-heading-secondary);
   color: var(--accent-gold);
   font-weight: 700;
   margin-top: auto;
+  margin-bottom: 8px;
 }
 
 /* Pagination */

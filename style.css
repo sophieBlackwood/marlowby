@@ -621,7 +621,7 @@ blockquote,
 .how-it-works-section,
 .how-it-works {
   background-color: var(--bg-primary);
-  padding: 6rem 1rem 10rem;
+  padding: 6rem 1rem 6rem;
   position: relative;
   z-index: 5;
   text-align: center;

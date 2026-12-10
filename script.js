@@ -1,12 +1,25 @@
 // Mobile Nav
+function getSidenavBackdrop() {
+  let backdrop = document.getElementById("sidenavBackdrop");
+  if (!backdrop) {
+    backdrop = document.createElement("div");
+    backdrop.id = "sidenavBackdrop";
+    backdrop.className = "sidenav-backdrop";
+    backdrop.addEventListener("click", closeNav);
+    document.body.appendChild(backdrop);
+  }
+  return backdrop;
+}
+
 function openNav() {
   const sidenav = document.getElementById("mySidenav");
   const burger = document.querySelector(".hamburger-menu");
   if (!sidenav) return;
 
-  sidenav.style.width = "260px";
+  sidenav.style.width = "290px";
   sidenav.setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";
+  getSidenavBackdrop().classList.add("open");
 
   if (burger) {
     burger.setAttribute("aria-expanded", "true");
@@ -21,6 +34,8 @@ function closeNav() {
   sidenav.style.width = "0";
   sidenav.setAttribute("aria-hidden", "true");
   document.body.style.overflow = "";
+  const backdrop = document.getElementById("sidenavBackdrop");
+  if (backdrop) backdrop.classList.remove("open");
 
   if (burger) {
     burger.setAttribute("aria-expanded", "false");

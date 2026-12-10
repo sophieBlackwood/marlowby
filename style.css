@@ -1564,8 +1564,8 @@ body.submission-page .site-footer {
   }
 }
 
-/* Tablet & Mobile (900px and below) */
-@media screen and (max-width: 900px) {
+/* Tablet (769px–900px) */
+@media screen and (max-width: 900px) and (min-width: 769px) {
   .product-content #productGrid,
   .card-grid,
   .team-grid,
@@ -1603,8 +1603,13 @@ body.submission-page .site-footer {
   }
 }
 
-/* Mobile navigation, scaled wave masks & stacked sections (768px and below) */
+/* Mobile & Phablet (768px and below) — Single-column cards & mobile wave scaling */
 @media screen and (max-width: 768px) {
+  .container,
+  .container-lg {
+    padding: 0 16px;
+  }
+
   .navbar {
     padding: 0 16px;
   }
@@ -1623,31 +1628,198 @@ body.submission-page .site-footer {
     justify-content: center;
   }
 
+  /* Hero */
   .hero-section {
-    min-height: 64svh;
+    min-height: 62svh;
   }
 
   .hero-text {
     padding: 24px 16px;
-    margin: 12px auto;
+    margin: 0 auto;
     width: 100%;
   }
 
+  .hero-paragraph {
+    margin-bottom: 22px;
+  }
+
+  /* Force 1 card per row across all grids on mobile */
+  .product-content #productGrid,
+  .card-grid,
+  .team-grid,
+  .subscription-grid,
+  .testimonial-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    max-width: 440px;
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .subscription-grid > :nth-child(3),
+  .testimonial-grid > :nth-child(3) {
+    grid-column: auto;
+    max-width: 100%;
+  }
+
+  /* Card proportions & readability */
+  .product-item,
+  .card,
+  .team-member,
+  .plan-card {
+    padding: 1.65rem 1.35rem;
+  }
+
+  .plan-card.featured-plan {
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
+  }
+
+  .testimonial-card {
+    padding: 1.5rem 1.35rem;
+  }
+
+  .image-holder {
+    height: 200px;
+    margin-bottom: 16px;
+  }
+
+  .team-photo {
+    width: 170px;
+    height: 170px;
+    margin-bottom: 1rem;
+  }
+
+  .product-info h3,
+  .card h3,
+  .team-member h3 {
+    font-size: 1.25rem;
+    line-height: 1.35;
+    margin-bottom: 10px;
+  }
+
+  .product-price {
+    font-size: 1.45rem;
+    margin-bottom: 10px;
+  }
+
+  .plan-card h3 {
+    font-size: 1.4rem;
+  }
+
+  .plan-price {
+    font-size: 2.25rem;
+  }
+
+  .plan-billing {
+    margin: 6px 0 18px;
+  }
+
+  .plan-features {
+    margin-bottom: 22px;
+  }
+
+  .plan-features li {
+    font-size: 0.95rem;
+    padding: 9px 0;
+  }
+
+  .card .btn,
+  .product-item .btn,
+  .plan-card .btn {
+    width: 100%;
+  }
+
+  /* Featured product */
+  .featured-product {
+    margin-top: -24px;
+    padding: 3.5rem 1rem 4.5rem;
+  }
+
+  .featured-product .top-section {
+    gap: 24px;
+  }
+
+  .featured-product .top-section .image {
+    max-width: 440px;
+  }
+
+  .featured-product .top-section .image img {
+    height: 240px;
+  }
+
+  .featured-product .top-section .content {
+    text-align: center;
+    max-width: 440px;
+    margin: 0 auto;
+  }
+
+  .featured-product .top-section .content p {
+    font-size: 1rem;
+    margin-bottom: 22px;
+  }
+
+  .cta-star {
+    top: -12px;
+    left: 6px;
+    font-size: 0.95rem;
+    padding: 12px 18px;
+  }
+
+  /* Mission section */
   .mission-section {
     flex-direction: column;
-    padding: 40px 20px;
+    padding: 40px 16px;
     gap: 20px;
   }
 
   .mission-image,
   .mission-text {
     width: 100%;
+    max-width: 440px;
+    margin: 0 auto;
     padding: 0;
   }
 
   .mission-text {
     text-align: center;
     font-size: 16px;
+  }
+
+  /* Shop search, filter & pagination */
+  .shop-section {
+    padding: 70px 0 110px;
+  }
+
+  .marlowby-search-wrapper {
+    padding: 40px 16px 20px;
+  }
+
+  .marlowby-search {
+    max-width: 440px;
+  }
+
+  .filter-shop {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 14px 16px;
+    margin: 0 auto 24px;
+    max-width: 440px;
+  }
+
+  .showing-product p {
+    font-size: 15px;
+    text-align: center;
+  }
+
+  .sort-by select {
+    width: 100%;
+  }
+
+  .pagination {
+    flex-wrap: wrap;
+    gap: 8px;
   }
 
   /* Scaled-down wave masks (half desktop size: 216px width, 54px height) */
@@ -1691,22 +1863,6 @@ body.submission-page .site-footer {
       radial-gradient(106.5px at 50% calc(100% + 91.8px), #0000 99%, #000 101%) 50% calc(100% - 54px) / 216px 51% repeat-x;
   }
 
-  .cta-section {
-    margin-top: -32px;
-    padding: 5.5rem 1rem 8rem;
-  }
-
-  .site-footer,
-  body.submission-page .site-footer {
-    margin-top: -80px;
-    padding: 6rem 1.25rem 2rem;
-  }
-
-  .featured-product {
-    margin-top: -24px;
-    padding: 3.5rem 1rem 4.5rem;
-  }
-
   .featured-boxes-section,
   .featured-boxes,
   .how-it-works-section,
@@ -1718,68 +1874,46 @@ body.submission-page .site-footer {
     padding: 3.75rem 1rem 5.5rem;
   }
 
+  .cta-section {
+    margin-top: -32px;
+    padding: 5.5rem 1rem 8rem;
+  }
+
+  /* Blog carousel: 1 full card centered in view with clean side arrows */
   .blog-section {
     padding: 4.5rem 1rem 3.5rem;
   }
 
-  /* 3-Item Sections on Tablet (601px–768px): 2-top + 1-centered-bottom */
-  .subscription-grid,
-  .testimonial-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.15rem;
-  }
-
-  .subscription-grid > :nth-child(3),
-  .testimonial-grid > :nth-child(3) {
-    grid-column: 1 / -1;
-    max-width: 440px;
-    width: 100%;
-    margin: 0 auto;
-  }
-
-  .featured-product .top-section {
-    gap: 22px;
-  }
-
-  .featured-product .top-section .image img {
-    height: 240px;
-  }
-
-  .featured-product .top-section .content {
-    text-align: center;
-  }
-
-  .featured-product .top-section .content p {
-    font-size: 1rem;
-    margin-bottom: 20px;
-  }
-
-  .cta-star {
-    top: -12px;
-    left: 6px;
-  }
-
   .blog-carousel {
-    max-width: 100%;
-    padding: 0 12px;
+    max-width: 440px;
+    margin: 0 auto;
+    padding: 0 26px;
   }
 
   .blog-card {
-    flex: 0 0 250px;
+    flex: 0 0 100%;
+  }
+
+  .box-card-image {
+    height: 165px;
   }
 
   .blog-carousel-btn {
     width: 42px;
     height: 42px;
     font-size: 0.95rem;
-    background: rgba(26, 11, 12, 0.92);
+    background: var(--bg-primary);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
   }
 
-  .blog-carousel-btn.prev { left: 4px; }
-  .blog-carousel-btn.next { right: 4px; }
+  .blog-carousel-btn.prev { left: 0; }
+  .blog-carousel-btn.next { right: 0; }
 
-  .marlowby-search-wrapper {
-    padding: 50px 16px 20px;
+  /* Footer */
+  .site-footer,
+  body.submission-page .site-footer {
+    margin-top: -80px;
+    padding: 6rem 1.25rem 2rem;
   }
 
   .footer-combined-right {
@@ -1787,141 +1921,13 @@ body.submission-page .site-footer {
     text-align: center;
   }
 
+  /* Submission sheet */
   .submission-hero {
     padding: 4rem 1rem 8.5rem;
   }
 
   .submission-sheet {
-    padding: 2rem 1.5rem;
-  }
-}
-
-/* Phones (600px and below) */
-@media screen and (max-width: 600px) {
-  .container,
-  .container-lg {
-    padding: 0 16px;
-  }
-
-  .product-content #productGrid,
-  .card-grid,
-  .team-grid,
-  .subscription-grid,
-  .testimonial-grid {
-    grid-template-columns: 1fr;
-    gap: 1.15rem;
-    max-width: 420px;
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  .subscription-grid > :nth-child(3),
-  .testimonial-grid > :nth-child(3) {
-    grid-column: auto;
-    max-width: 100%;
-  }
-
-  .plan-card.featured-plan {
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-  }
-
-  .product-item,
-  .card,
-  .team-member,
-  .plan-card {
-    padding: 1.5rem 1.25rem;
-  }
-
-  .testimonial-card {
-    padding: 1.35rem 1.25rem;
-  }
-
-  .image-holder {
-    height: 190px;
-    margin-bottom: 14px;
-  }
-
-  .team-photo {
-    width: 160px;
-    height: 160px;
-    margin-bottom: 1rem;
-  }
-
-  .product-info h3,
-  .card h3,
-  .team-member h3 {
-    font-size: 1.2rem;
-    line-height: 1.35;
-    margin-bottom: 10px;
-  }
-
-  .product-price {
-    font-size: 1.35rem;
-    margin-bottom: 6px;
-  }
-
-  .plan-card h3 {
-    font-size: 1.35rem;
-  }
-
-  .plan-price {
-    font-size: 2.15rem;
-  }
-
-  .plan-billing {
-    margin: 6px 0 18px;
-  }
-
-  .plan-features {
-    margin-bottom: 20px;
-  }
-
-  .plan-features li {
-    font-size: 0.95rem;
-    padding: 8px 0;
-  }
-
-  .filter-shop {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 12px;
-    padding: 14px 16px;
-    margin-bottom: 20px;
-  }
-
-  .showing-product p {
-    font-size: 15px;
-    text-align: center;
-  }
-
-  .sort-by select,
-  .marlowby-search {
-    width: 100%;
-    max-width: 100%;
-  }
-
-  .btn,
-  a.btn,
-  .btn-blob-organic {
-    padding: 13px 22px;
-    font-size: 15px;
-    min-height: 46px;
-  }
-
-  .card .btn,
-  .product-item .btn {
-    width: 100%;
-  }
-
-  .cta-star {
-    top: -10px;
-    left: 6px;
-    font-size: 0.92rem;
-    padding: 11px 16px;
-  }
-
-  .blog-card {
-    flex: 0 0 82%;
+    padding: 1.75rem 1.35rem;
   }
 
   .submission-details {
@@ -1950,6 +1956,17 @@ body.submission-page .site-footer {
   .subscription-section .section-subtitle,
   .team-wave-section .section-subtitle {
     margin-bottom: 2rem;
+  }
+
+  .product-item,
+  .card,
+  .team-member,
+  .plan-card {
+    padding: 1.35rem 1.1rem;
+  }
+
+  .blog-carousel {
+    padding: 0 20px;
   }
 
   .site-footer,

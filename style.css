@@ -146,8 +146,10 @@ textarea:focus-visible {
   border-radius: 4px;
 }
 
+/* Mobile Side Navigation Drawer */
 .sidenav {
   height: 100%;
+  height: 100dvh;
   width: 0;
   position: fixed;
   z-index: 1000;
@@ -156,19 +158,23 @@ textarea:focus-visible {
   left: auto;
   background-color: var(--bg-primary);
   overflow-x: hidden;
-  transition: width 0.3s ease;
-  padding-top: 0;
+  overflow-y: auto;
+  transition: width 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
   border-left: 1px solid rgba(227, 168, 87, 0.35);
+  box-shadow: -12px 0 32px rgba(0, 0, 0, 0.65);
+  display: flex;
+  flex-direction: column;
 }
 
 .sidenav-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 68px;
-  padding: 0 16px 0 24px;
+  width: 100%;
+  min-height: 68px;
+  padding: 0 12px 0 24px;
   border-bottom: 1px solid rgba(227, 168, 87, 0.25);
-  margin-bottom: 8px;
+  flex-shrink: 0;
 }
 
 .sidenav a.sidenav-logo {
@@ -176,6 +182,7 @@ textarea:focus-visible {
   min-height: auto;
   display: inline-flex;
   align-items: center;
+  border-bottom: none;
 }
 
 .sidenav a.sidenav-logo:hover {
@@ -188,48 +195,81 @@ textarea:focus-visible {
   display: block;
 }
 
-.sidenav a {
-  padding: 16px 24px;
-  text-decoration: none;
-  font-size: 20px;
-  color: var(--text-main);
-  display: block;
-  font-weight: 600;
-  min-height: 48px;
-  white-space: nowrap;
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-.sidenav a:hover,
-.sidenav a:focus-visible {
-  background-color: var(--accent-red);
-  color: #ffffff;
-}
-
-.sidenav a.btn {
-  margin: 16px 24px;
-  display: inline-flex;
-  width: calc(100% - 48px);
-}
-
 .sidenav .closebtn {
+  margin-left: auto;
   background: transparent;
   border: none;
-  color: var(--text-main);
+  color: var(--accent-gold);
   font-size: 34px;
   line-height: 1;
   cursor: pointer;
-  min-width: 48px;
-  min-height: 48px;
+  width: 48px;
+  height: 48px;
   padding: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: color 0.2s ease;
+  border-radius: 6px;
+  flex-shrink: 0;
+  transition: color 0.2s ease, background-color 0.2s ease;
 }
 
-.sidenav .closebtn:hover {
-  color: var(--accent-gold);
+.sidenav .closebtn:hover,
+.sidenav .closebtn:focus-visible {
+  background-color: rgba(227, 168, 87, 0.14);
+  color: #ffffff;
+}
+
+.sidenav-links {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 0;
+  flex: 1;
+}
+
+.sidenav-links a {
+  padding: 15px 24px;
+  text-decoration: none;
+  font-size: 19px;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+  min-height: 50px;
+  white-space: nowrap;
+  border-bottom: 1px solid rgba(227, 168, 87, 0.12);
+  transition: background-color 0.2s ease, color 0.2s ease, padding-left 0.2s ease;
+}
+
+.sidenav-links a:hover,
+.sidenav-links a:focus-visible,
+.sidenav-links a.active {
+  background-color: var(--accent-red);
+  color: #ffffff;
+  padding-left: 30px;
+}
+
+.sidenav-links a.sidenav-sublink {
+  font-size: 16px;
+  color: var(--text-muted);
+  border-bottom: none;
+  margin-top: 4px;
+}
+
+.sidenav-links a.sidenav-sublink:hover {
+  color: #ffffff;
+}
+
+.sidenav-cta {
+  padding: 16px 24px 28px;
+  margin-top: auto;
+}
+
+.sidenav-cta a.btn {
+  display: inline-flex;
+  width: 100%;
+  margin: 0;
+  white-space: nowrap;
 }
 
 /* Organic blob buttons */
@@ -1603,7 +1643,7 @@ body.submission-page .site-footer {
   }
 }
 
-/* Mobile & Phablet (768px and below) — Single-column cards & mobile wave scaling */
+/* Mobile & Phablet (768px and below) */
 @media screen and (max-width: 768px) {
   .container,
   .container-lg {
@@ -1909,16 +1949,42 @@ body.submission-page .site-footer {
   .blog-carousel-btn.prev { left: 0; }
   .blog-carousel-btn.next { right: 0; }
 
-  /* Footer */
+  /* Simplified Mobile Footer: Stay Connected + Copyright only */
   .site-footer,
   body.submission-page .site-footer {
     margin-top: -80px;
     padding: 6rem 1.25rem 2rem;
   }
 
+  .footer-brand,
+  .footer-links-col {
+    display: none;
+  }
+
+  .footer-container {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding-bottom: 1.5rem;
+  }
+
   .footer-combined-right {
     align-items: center;
     text-align: center;
+    width: 100%;
+  }
+
+  .footer-heading {
+    font-size: 1.45rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .footer-contact {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .footer-contact .divider {
+    display: none;
   }
 
   /* Submission sheet */
@@ -1981,15 +2047,6 @@ body.submission-page .site-footer {
   .footer-tagline,
   .footer-link {
     font-size: 0.98rem;
-  }
-
-  .footer-contact {
-    flex-direction: column;
-    gap: 2px;
-  }
-
-  .footer-contact .divider {
-    display: none;
   }
 
   .footer-copyright p {

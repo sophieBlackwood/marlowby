@@ -20,7 +20,7 @@
       <img id="logoImage" src="assets/images/logo/marlowby_white_text.png" alt="Marlowby logo">
     </a>
 
-    <nav class="desktop-nav">
+    <nav class="desktop-nav" aria-label="Main navigation">
       <a href="index.html">Home</a>
       <a href="shop.html">Shop</a>
       <a href="about.html">About</a>
@@ -30,20 +30,30 @@
     </nav>
 
     <!-- Mobile Hamburger Toggle -->
-    <button class="hamburger-menu" onclick="openNav()" aria-label="Open mobile menu">
-      <i class="fas fa-bars"></i>
+    <button class="hamburger-menu" onclick="openNav()" aria-label="Open mobile menu" aria-expanded="false" aria-controls="mySidenav">
+      <i class="fas fa-bars" aria-hidden="true"></i>
     </button>
   </header>
 
   <!-- Mobile Side Navigation Drawer -->
-  <div id="mySidenav" class="sidenav">
-    <a href="javascript:void(0)" class="closebtn" onclick="closeNav()" aria-label="Close menu">&times;</a>
-    <a href="index.html">Home</a>
-    <a href="shop.html">Shop</a>
-    <a href="about.html">About</a>
-    <a href="https://marlowbyshop.square.site" target="_blank" rel="noopener noreferrer" class="btn">
-      Subscribe
-    </a>
+  <div id="mySidenav" class="sidenav" role="dialog" aria-label="Mobile navigation" aria-hidden="true">
+    <div class="sidenav-header">
+      <button type="button" class="closebtn" onclick="closeNav()" aria-label="Close menu">&times;</button>
+    </div>
+
+    <div class="sidenav-links">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop Boxes</a>
+      <a href="index.html#subscriptions">Subscription Plans</a>
+      <a href="about.html">Our Mission</a>
+      <a href="submission.html" class="sidenav-sublink active" aria-current="page">Submission Information</a>
+    </div>
+
+    <div class="sidenav-cta">
+      <a href="https://marlowbyshop.square.site" target="_blank" rel="noopener noreferrer" class="btn">
+        Subscribe
+      </a>
+    </div>
   </div>
 
   <main>
@@ -133,7 +143,7 @@
           <a href="https://www.facebook.com/profile.php?id=61595517356654" target="_blank" rel="noopener noreferrer" class="footer-social-btn" aria-label="Facebook">
             <i class="fab fa-facebook-f" aria-hidden="true"></i>
           </a>
-          <a href="hthttps://www.instagram.com/bpa.marlowby?cnvx=MWtiN21kcW04amV4bg==" target="_blank" rel="noopener noreferrer" class="footer-social-btn" aria-label="Instagram">
+          <a href="https://www.instagram.com/bpa.marlowby?cnvx=MWtiN21kcW04amV4bg==" target="_blank" rel="noopener noreferrer" class="footer-social-btn" aria-label="Instagram">
             <i class="fab fa-instagram" aria-hidden="true"></i>
           </a>
           <a href="mailto:support.marlowby@gmail.com" class="footer-social-btn" aria-label="Email">

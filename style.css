@@ -147,6 +147,23 @@ textarea:focus-visible {
 }
 
 /* Mobile Side Navigation Drawer */
+.sidenav-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(12, 4, 5, 0.72);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  z-index: 999;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.sidenav-backdrop.open {
+  opacity: 1;
+  visibility: visible;
+}
+
 .sidenav {
   height: 100%;
   height: 100dvh;
@@ -156,12 +173,12 @@ textarea:focus-visible {
   top: 0;
   right: 0;
   left: auto;
-  background-color: var(--bg-primary);
+  background: linear-gradient(180deg, #1a0b0c 0%, #241012 100%);
   overflow-x: hidden;
   overflow-y: auto;
-  transition: width 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-  border-left: 1px solid rgba(227, 168, 87, 0.35);
-  box-shadow: -12px 0 32px rgba(0, 0, 0, 0.65);
+  transition: width 0.32s cubic-bezier(0.25, 0.8, 0.25, 1);
+  border-left: 1px solid rgba(227, 168, 87, 0.45);
+  box-shadow: -14px 0 36px rgba(0, 0, 0, 0.75);
   display: flex;
   flex-direction: column;
 }
@@ -169,100 +186,117 @@ textarea:focus-visible {
 .sidenav-header {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   width: 100%;
   min-height: 68px;
-  padding: 0 12px 0 24px;
-  border-bottom: 1px solid rgba(227, 168, 87, 0.25);
+  padding: 0 16px;
+  border-bottom: 1px solid rgba(227, 168, 87, 0.3);
+  background-color: rgba(26, 11, 12, 0.95);
   flex-shrink: 0;
-}
-
-.sidenav a.sidenav-logo {
-  padding: 0;
-  min-height: auto;
-  display: inline-flex;
-  align-items: center;
-  border-bottom: none;
-}
-
-.sidenav a.sidenav-logo:hover {
-  background-color: transparent;
-}
-
-.sidenav-logo img {
-  height: 34px;
-  width: auto;
-  display: block;
 }
 
 .sidenav .closebtn {
   margin-left: auto;
-  background: transparent;
-  border: none;
+  background: rgba(227, 168, 87, 0.08);
+  border: 1px solid rgba(227, 168, 87, 0.35);
   color: var(--accent-gold);
-  font-size: 34px;
+  font-size: 28px;
   line-height: 1;
   cursor: pointer;
-  width: 48px;
-  height: 48px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 6px;
+  border-radius: 55% 45% 60% 40% / 45% 55% 45% 55%;
   flex-shrink: 0;
-  transition: color 0.2s ease, background-color 0.2s ease;
+  transition: border-radius 0.3s ease, background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
 .sidenav .closebtn:hover,
 .sidenav .closebtn:focus-visible {
-  background-color: rgba(227, 168, 87, 0.14);
+  border-radius: 45% 55% 40% 60% / 55% 45% 55% 45%;
+  background-color: var(--accent-red);
+  border-color: var(--accent-gold);
   color: #ffffff;
+  transform: rotate(-3deg);
 }
 
 .sidenav-links {
   display: flex;
   flex-direction: column;
-  padding: 8px 0;
+  padding: 16px 16px 8px;
+  gap: 6px;
   flex: 1;
 }
 
 .sidenav-links a {
-  padding: 15px 24px;
+  font-family: var(--font-heading-secondary);
+  padding: 13px 18px;
   text-decoration: none;
-  font-size: 19px;
+  font-size: 1.2rem;
+  letter-spacing: 0.3px;
   color: var(--text-main);
   display: flex;
   align-items: center;
-  font-weight: 600;
-  min-height: 50px;
+  justify-content: space-between;
+  font-weight: 400;
+  min-height: 48px;
   white-space: nowrap;
-  border-bottom: 1px solid rgba(227, 168, 87, 0.12);
-  transition: background-color 0.2s ease, color 0.2s ease, padding-left 0.2s ease;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, padding-left 0.2s ease;
+}
+
+.sidenav-links a::after {
+  content: "›";
+  font-family: var(--font-body);
+  font-size: 1.25rem;
+  color: var(--accent-gold);
+  opacity: 0.65;
+  transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
 .sidenav-links a:hover,
-.sidenav-links a:focus-visible,
+.sidenav-links a:focus-visible {
+  background-color: rgba(227, 168, 87, 0.1);
+  border-color: rgba(227, 168, 87, 0.3);
+  color: var(--accent-gold);
+  padding-left: 22px;
+}
+
+.sidenav-links a:hover::after {
+  transform: translateX(3px);
+  opacity: 1;
+}
+
 .sidenav-links a.active {
-  background-color: var(--accent-red);
-  color: #ffffff;
-  padding-left: 30px;
+  background-color: rgba(181, 29, 40, 0.22);
+  border-color: rgba(227, 168, 87, 0.45);
+  color: var(--accent-gold);
 }
 
 .sidenav-links a.sidenav-sublink {
-  font-size: 16px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
   color: var(--text-muted);
-  border-bottom: none;
-  margin-top: 4px;
+  margin-top: 10px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(227, 168, 87, 0.2);
+  border-radius: 0 0 8px 8px;
 }
 
 .sidenav-links a.sidenav-sublink:hover {
-  color: #ffffff;
+  color: var(--accent-gold);
 }
 
 .sidenav-cta {
-  padding: 16px 24px 28px;
+  padding: 18px 20px 28px;
   margin-top: auto;
+  border-top: 1px solid rgba(227, 168, 87, 0.2);
+  background-color: rgba(26, 11, 12, 0.6);
 }
 
 .sidenav-cta a.btn {

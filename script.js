@@ -38,6 +38,17 @@ document.addEventListener("DOMContentLoaded", () => {
       link.addEventListener("click", closeNav);
     });
 
+    // Close drawer when clicking outside of it
+    document.addEventListener("click", (e) => {
+      if (
+        sidenav.getAttribute("aria-hidden") === "false" &&
+        !sidenav.contains(e.target) &&
+        (!burger || !burger.contains(e.target))
+      ) {
+        closeNav();
+      }
+    });
+
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && sidenav.getAttribute("aria-hidden") === "false") {
         closeNav();

@@ -388,7 +388,7 @@ button[type="submit"]:active,
   position: relative;
   z-index: 3;
   text-align: center;
-  color: var(--text-main);
+  color: var(--font-heading-secondary);
   padding: 30px 20px;
   max-width: 700px;
   margin: 20px;

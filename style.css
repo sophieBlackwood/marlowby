@@ -9,7 +9,7 @@
 
   /* Typography */
   --font-heading-primary: "Caacupe One", sans-serif;
-  --font-heading-secondary: "Literata";
+  --font-heading-secondary: "Slabo 13px", serif;
   --font-body: "Lato", sans-serif;
 }
 
@@ -388,7 +388,7 @@ button[type="submit"]:active,
   position: relative;
   z-index: 3;
   text-align: center;
-  color: var(--font-heading-secondary);
+  color: var(--text-main);
   padding: 30px 20px;
   max-width: 700px;
   margin: 20px;
